@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Exam Photo & Signature Resizer (20KB - 50KB) with Name & Date</title>
+<meta name="description" content="Resize passport photos and signatures to exact KB (20KB, 50KB) and dimensions for SSC, UPSC, Railway, NEET, and State Govt exams free online.">
+<style>
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: #f3f6fa; color: #1e293b; line-height: 1.6; }
+  header { background: #1d4ed8; color: #fff; padding: 18px 15px; text-align: center; }
+  header h1 { margin: 0; font-size: 1.35rem; }
+  header p { margin: 5px 0 0; font-size: 0.9rem; opacity: 0.9; }
+  .container { max-width: 720px; margin: 18px auto; padding: 0 14px; }
+  .card { background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 18px; }
+  .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .preset-btn { background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 10px 8px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+  .preset-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+  label { display: block; font-size: 0.88rem; font-weight: 600; margin: 10px 0 4px; }
+  input[type="file"], input[type="number"], input[type="text"] {
+    width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem;
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .stamp-box { background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px dashed #94a3b8; margin-top: 12px; }
+  .action-btn {
+    width: 100%; background: #16a34a; color: #fff; border: none; padding: 14px;
+    border-radius: 8px; font-size: 1rem; font-weight: 700; margin-top: 16px; cursor: pointer;
+  }
+  .action-btn:hover { background: #15803d; }
+  .preview-area { text-align: center; margin-top: 16px; display: none; }
+  .preview-area img { max-width: 100%; max-height: 260px; border: 2px solid #cbd5e1; border-radius: 6px; }
+  .badge { display: inline-block; background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 20px; font-weight: 700; font-size: 0.88rem; margin: 8px 0; }
+  .dl-btn {
+    display: inline-block; background: #1d4ed8; color: #fff; text-decoration: none;
+    padding: 12px 24px; border-radius: 8px; font-weight: 700; margin-top: 8px;
+  }
+  .guide h2 { font-size: 1.15rem; color: #0f172a; margin-top: 0; }
+  .guide h3 { font-size: 1rem; color: #1d4ed8; margin-bottom: 6px; }
+  footer { text-align: center; padding: 20px 10px; font-size: 0.85rem; color: #64748b; }
+  footer a { color: #1d4ed8; text-decoration: none; margin: 0 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Exam Photo & Signature KB Resizer</h1>
+  <p>100% Free & Private — Files never leave your phone</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <label>1. Quick Exam Presets (Tap One):</label>
+    <div class="presets">
+      <button type="button" class="preset-btn active" onclick="setPreset(350, 450, 45, this)">SSC / UPSC Photo (20-50KB)</button>
+      <button type="button" class="preset-btn" onclick="setPreset(300, 120, 18, this)">Exam Signature (10-20KB)</button>
+      <button type="button" class="preset-btn" onclick="setPreset(413, 531, 90, this)">Passport / NEET (50-100KB)</button>
+      <button type="button" class="preset-btn" onclick="setPreset(200, 230, 40, this)">Bank / IBPS Photo (20-50KB)</button>
+    </div>
+
+    <label>2. Select Photo or Signature from Gallery:</label>
+    <input type="file" id="imageInput" accept="image/*">
+
+    <div class="row">
+      <div>
+        <label>Width (px)</label>
+        <input type="number" id="widthInput" value="350">
+      </div>
+      <div>
+        <label>Height (px)</label>
+        <input type="number" id="heightInput" value="450">
+      </div>
+      <div>
+        <label>Max KB</label>
+        <input type="number" id="kbInput" value="45">
+      </div>
+    </div>
+
+    <div class="stamp-box">
+      <label style="margin-top:0;">3. Add Name & Date on Photo (Optional - For SSC/Govt Forms):</label>
+      <div class="row" style="grid-template-columns: 1fr 1fr;">
+        <input type="text" id="nameText" placeholder="Your Full Name">
+        <input type="text" id="dateText" placeholder="DOP: 08-12-2026">
+      </div>
+    </div>
+
+    <button class="action-btn" onclick="processImage()">Resize & Compress Image</button>
+
+    <div class="preview-area" id="previewArea">
+      <div><span class="badge" id="sizeBadge">Final Size: 0 KB</span></div>
+      <img id="outputImg" alt="Resized Output"><br>
+      <a id="downloadLink" class="dl-btn" download="exam_photo.jpg">Download Ready Photo</a>
+    </div>
+  </div>
+
+  <div class="card guide">
+    <h2>How to Resize Photo & Signature for Government Exams</h2>
+    <p>Online application portals for SSC, UPSC, Railway (RRB), IBPS, NEET, and state recruitment boards strictly reject photos that exceed 50KB or signatures above 20KB. Our free browser tool compresses and resizes your image locally on your mobile phone without uploading your personal photo to any external server.</p>
+
+    <h3>Step-by-Step Instructions</h3>
+    <ol>
+      <li><strong>Choose an Exam Preset:</strong> Tap SSC/UPSC Photo (20-50KB), Exam Signature (10-20KB), or enter custom pixel dimensions.</li>
+      <li><strong>Upload Your Image:</strong> Select a clear photo or signature on white paper from your phone gallery.</li>
+      <li><strong>Add Name & Date (If Required):</strong> Type your name and Date of Photo (DOP) to automatically add a clean white strip at the bottom.</li>
+      <li><strong>Download:</strong> Tap "Resize & Compress Image" and save the ready-to-upload JPG file directly to your device.</li>
+    </ol>
+
+    <h3>Standard Photo & Signature Requirements</h3>
+    <p>Most Indian recruitment forms require a recent color passport photograph in JPG/JPEG format between 20KB and 50KB, and a black-ink signature on white paper between 10KB and 20KB.</p>
+  </div>
+</div>
+
+<footer>
+  <a href="#about">About Us</a> | <a href="#privacy">Privacy Policy</a> | <a href="#contact">Contact</a>
+  <p>© 2026 ExamPhotoTools — Free Online Student Utilities</p>
+</footer>
+
+<canvas id="canvas" style="display:none;"></canvas>
+
+<script>
+function setPreset(w, h, kb, btn) {
+  document.getElementById('widthInput').value = w;
+  document.getElementById('heightInput').value = h;
+  document.getElementById('kbInput').value = kb;
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function processImage() {
+  const file = document.getElementById('imageInput').files[0];
+  if (!file) { alert("Please select a photo or signature first!"); return; }
+
+  const targetW = parseInt(document.getElementById('widthInput').value) || 350;
+  const targetH = parseInt(document.getElementById('heightInput').value) || 450;
+  const maxKB = parseInt(document.getElementById('kbInput').value) || 45;
+  const nameVal = document.getElementById('nameText').value.trim();
+  const dateVal = document.getElementById('dateText').value.trim();
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = targetW;
+      canvas.height = targetH;
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, targetW, targetH);
+
+      const hasStamp = (nameVal !== "" || dateVal !== "");
+      const stampHeight = hasStamp ? Math.round(targetH * 0.16) : 0;
+      ctx.drawImage(img, 0, 0, targetW, targetH - stampHeight);
+
+      if (hasStamp) {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, targetH - stampHeight, targetW, stampHeight);
+        ctx.fillStyle = "#000000";
+        const fontSize = Math.max(11, Math.round(stampHeight * 0.34));
+        ctx.font = "bold " + fontSize + "px Arial";
+        ctx.textAlign = "center";
+        if (nameVal && dateVal) {
+          ctx.fillText(nameVal.toUpperCase(), targetW / 2, targetH - stampHeight + fontSize + 2);
+          ctx.fillText(dateVal.toUpperCase(), targetW / 2, targetH - 5);
+        } else {
+          ctx.fillText((nameVal || dateVal).toUpperCase(), targetW / 2, targetH - (stampHeight / 2) + (fontSize / 3));
+        }
+      }
+
+      let quality = 0.92;
+      let dataUrl = canvas.toDataURL("image/jpeg", quality);
+      let sizeKB = Math.round((dataUrl.length * 3 / 4) / 1024);
+
+      while (sizeKB > maxKB && quality > 0.1) {
+        quality -= 0.05;
+        dataUrl = canvas.toDataURL("image/jpeg", quality);
+        sizeKB = Math.round((dataUrl.length * 3 / 4) / 1024);
+      }
+
+      document.getElementById('outputImg').src = dataUrl;
+      document.getElementById('downloadLink').href = dataUrl;
+      document.getElementById('sizeBadge').innerText = "Final Size: " + sizeKB + " KB (" + targetW + "x" + targetH + "px)";
+      document.getElementById('previewArea').style.display = "block";
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>
